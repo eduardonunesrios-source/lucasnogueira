@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucas Nogueira | Personal Trainer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              lime: {
+                400: "#a3e635",
+                500: "#84cc16",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        background: #000;
+        font-family: system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Animações */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .fade-left {
+        opacity: 0;
+        transform: translateX(-40px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .fade-right {
+        opacity: 0;
+        transform: translateX(40px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Chevron bounce */
+      @keyframes bounce-y {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(10px);
+        }
+      }
+      .bounce-arrow {
+        animation: bounce-y 2s infinite;
+      }
+
+      /* Botão flutuante pulse */
+      @keyframes pulse-shadow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 12px rgba(132, 204, 22, 0);
+        }
+      }
+      .btn-float {
+        animation: pulse-shadow 2.5s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== HERO ========== -->
+    <section
+      style="
+        min-height: 100vh;
+        background: #000;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          inset: 0;
+          background: url(&quot;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80&quot;)
+            center/cover no-repeat;
+          opacity: 0.3;
+        "
+      ></div>
+      <div
+        style="
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.4),
+            #000
+          );
+        "
+      ></div>
+      <div
+        style="
+          position: relative;
+          z-index: 10;
+          text-align: center;
+          padding: 0 24px;
+          max-width: 900px;
+          margin: auto;
+        "
+      >
+        <div class="fade-in" style="transition-delay: 0.05s">
+          <span
+            style="
+              display: inline-block;
+              color: #a3e635;
+              font-size: 0.8rem;
+              font-weight: 700;
+              letter-spacing: 0.3em;
+              text-transform: uppercase;
+              margin-bottom: 24px;
+              border: 1px solid rgba(163, 230, 53, 0.3);
+              padding: 6px 16px;
+              border-radius: 9999px;
+            "
+            >Personal Trainer</span
+          >
+        </div>
+        <h1
+          class="fade-in"
+          style="
+            transition-delay: 0.15s;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+          "
+        >
+          LUCAS<br /><span style="color: #a3e635">NOGUEIRA</span>
+        </h1>
+        <p
+          class="fade-in"
+          style="
+            transition-delay: 0.3s;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+          "
+        >
+          Transforme seu corpo e sua mentalidade.<br />Treinos personalizados
+          para resultados reais.
+        </p>
+        <div
+          class="fade-in"
+          style="
+            transition-delay: 0.45s;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <a
+            href="https://wa.me/5587974003677?text=Ol%C3%A1%20Lucas!%20Quero%20come%C3%A7ar%20minha%20transforma%C3%A7%C3%A3o.%20Pode%20me%20ajudar%3F"
+            target="_blank"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              background: #84cc16;
+              color: #000;
+              font-weight: 700;
+              padding: 16px 32px;
+              border-radius: 9999px;
+              font-size: 1.1rem;
+              text-decoration: none;
+              transition: all 0.3s;
+              box-shadow: 0 8px 30px rgba(132, 204, 22, 0.25);
+            "
+            onmouseover="
+              this.style.background = '#a3e635';
+              this.style.transform = 'scale(1.05)';
+            "
+            onmouseout="
+              this.style.background = '#84cc16';
+              this.style.transform = 'scale(1)';
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+              />
+            </svg>
+            Comece agora
+          </a>
+          <a
+            href="https://wa.me/5587974003677?text=Oi%20Lucas%2C%20gostaria%20de%20saber%20mais%20sobre%20seus%20planos%20de%20treino."
+            target="_blank"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              background: rgba(255, 255, 255, 0.1);
+              color: #fff;
+              font-weight: 600;
+              padding: 14px 24px;
+              border-radius: 9999px;
+              font-size: 0.95rem;
+              text-decoration: none;
+              border: 1px solid rgba(255, 255, 255, 0.2);
+              transition: all 0.3s;
+            "
+            onmouseover="this.style.background = 'rgba(255,255,255,.2)'"
+            onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+              />
+            </svg>
+            Saiba mais
+          </a>
+        </div>
+      </div>
+      <div
+        class="bounce-arrow"
+        style="
+          position: absolute;
+          bottom: 32px;
+          left: 50%;
+          color: rgba(255, 255, 255, 0.3);
+        "
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section style="padding: 96px 24px; background: #0a0a0a">
+      <div
+        style="
+          max-width: 1100px;
+          margin: auto;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 64px;
+          align-items: center;
+        "
+      >
+        <div class="fade-left" style="position: relative">
+          <div style="aspect-ratio: 4/5; border-radius: 16px; overflow: hidden">
+            <img
+              src="lucasnogueira.jpg"
+              alt="Lucas Nogueira"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+              "
+            />
+          </div>
+          <div
+            style="
+              position: absolute;
+              bottom: -16px;
+              right: -16px;
+              width: 112px;
+              height: 112px;
+              border: 2px solid rgba(132, 204, 22, 0.3);
+              border-radius: 16px;
+            "
+          ></div>
+          <div
+            style="
+              position: absolute;
+              top: -16px;
+              left: -16px;
+              width: 72px;
+              height: 72px;
+              background: rgba(132, 204, 22, 0.1);
+              border-radius: 16px;
+            "
+          ></div>
+        </div>
+        <div class="fade-right">
+          <span
+            style="
+              color: #a3e635;
+              font-size: 0.8rem;
+              font-weight: 700;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+            "
+            >Sobre mim</span
+          >
+          <h2
+            style="
+              color: #fff;
+              font-size: clamp(1.8rem, 3vw, 2.5rem);
+              font-weight: 800;
+              margin: 12px 0 24px;
+              line-height: 1.2;
+            "
+          >
+            Seu parceiro na jornada de
+            <span style="color: #a3e635">transformação</span>
+          </h2>
+          <p
+            style="
+              color: rgba(255, 255, 255, 0.5);
+              line-height: 1.8;
+              margin-bottom: 16px;
+            "
+          >
+            Sou Lucas Nogueira, personal trainer apaixonado por transformar
+            vidas através do exercício físico. Acredito que cada pessoa é única
+            e merece um programa de treino totalmente personalizado.
+          </p>
+          <p
+            style="
+              color: rgba(255, 255, 255, 0.5);
+              line-height: 1.8;
+              margin-bottom: 40px;
+            "
+          >
+            Minha metodologia combina ciência do esporte com acompanhamento
+            individualizado, garantindo resultados consistentes e duradouros.
+            Não importa seu nível atual — juntos vamos alcançar seus objetivos.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <div
+                style="
+                  padding: 8px;
+                  background: rgba(132, 204, 22, 0.1);
+                  border-radius: 8px;
+                  flex-shrink: 0;
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div style="color: #fff; font-size: 1.2rem; font-weight: 700">
+                  50+
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.4); font-size: 0.8rem">
+                  Alunos transformados
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <div
+                style="
+                  padding: 8px;
+                  background: rgba(132, 204, 22, 0.1);
+                  border-radius: 8px;
+                  flex-shrink: 0;
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <div>
+                <div style="color: #fff; font-size: 1.2rem; font-weight: 700">
+                  8+
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.4); font-size: 0.8rem">
+                  Anos de experiência
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <div
+                style="
+                  padding: 8px;
+                  background: rgba(132, 204, 22, 0.1);
+                  border-radius: 8px;
+                  flex-shrink: 0;
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <div>
+                <div style="color: #fff; font-size: 1.2rem; font-weight: 700">
+                  CREF
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.4); font-size: 0.8rem">
+                  Profissional certificado
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <div
+                style="
+                  padding: 8px;
+                  background: rgba(132, 204, 22, 0.1);
+                  border-radius: 8px;
+                  flex-shrink: 0;
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#a3e635"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div style="color: #fff; font-size: 1.2rem; font-weight: 700">
+                  100%
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.4); font-size: 0.8rem">
+                  Dedicação
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVIÇOS ========== -->
+    <section style="padding: 96px 24px; background: #000">
+      <div style="max-width: 1100px; margin: auto">
+        <div class="fade-in" style="text-align: center; margin-bottom: 64px">
+          <span
+            style="
+              color: #a3e635;
+              font-size: 0.8rem;
+              font-weight: 700;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+            "
+            >Serviços</span
+          >
+          <h2
+            style="
+              color: #fff;
+              font-size: clamp(1.8rem, 3vw, 2.5rem);
+              font-weight: 800;
+              margin-top: 12px;
+            "
+          >
+            Como posso te <span style="color: #a3e635">ajudar</span>
+          </h2>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+          "
+        >
+          <div
+            class="fade-in service-card"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+              transition: all 0.4s;
+            "
+            onmouseover="
+              this.style.borderColor = 'rgba(132,204,22,.3)';
+              this.style.background = 'rgba(132,204,22,.03)';
+            "
+            onmouseout="
+              this.style.borderColor = 'rgba(255,255,255,.06)';
+              this.style.background = 'rgba(255,255,255,.03)';
+            "
+          >
+            <div
+              style="
+                padding: 12px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 12px;
+                width: fit-content;
+                margin-bottom: 20px;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 5v14" />
+                <path d="M18 5v14" />
+                <path d="M6 12h12" />
+              </svg>
+            </div>
+            <h3
+              style="
+                color: #fff;
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 12px;
+              "
+            >
+              Treino Presencial
+            </h3>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              Acompanhamento individual na academia com correção de postura e
+              motivação em tempo real.
+            </p>
+            <a
+              href="https://wa.me/5587974003677?text=Ol%C3%A1%20Lucas!%20Tenho%20interesse%20no%20treino%20presencial.%20Podemos%20conversar%3F"
+              target="_blank"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+                font-weight: 600;
+                padding: 10px 20px;
+                border-radius: 9999px;
+                font-size: 0.85rem;
+                text-decoration: none;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s;
+              "
+              onmouseover="this.style.background = 'rgba(255,255,255,.2)'"
+              onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+              Quero saber mais
+            </a>
+          </div>
+
+          <div
+            class="fade-in service-card"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+              transition: all 0.4s;
+            "
+            onmouseover="
+              this.style.borderColor = 'rgba(132,204,22,.3)';
+              this.style.background = 'rgba(132,204,22,.03)';
+            "
+            onmouseout="
+              this.style.borderColor = 'rgba(255,255,255,.06)';
+              this.style.background = 'rgba(255,255,255,.03)';
+            "
+          >
+            <div
+              style="
+                padding: 12px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 12px;
+                width: fit-content;
+                margin-bottom: 20px;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                />
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+              </svg>
+            </div>
+            <h3
+              style="
+                color: #fff;
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 12px;
+              "
+            >
+              Consultoria Online
+            </h3>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              Planilha de treino personalizada com vídeos explicativos e suporte
+              por mensagem.
+            </p>
+            <a
+              href="https://wa.me/5587974003677?text=Oi%20Lucas!%20Gostaria%20de%20saber%20mais%20sobre%20a%20consultoria%20online%20de%20treinos."
+              target="_blank"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+                font-weight: 600;
+                padding: 10px 20px;
+                border-radius: 9999px;
+                font-size: 0.85rem;
+                text-decoration: none;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s;
+              "
+              onmouseover="this.style.background = 'rgba(255,255,255,.2)'"
+              onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+              Quero saber mais
+            </a>
+          </div>
+
+          <div
+            class="fade-in service-card"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+              transition: all 0.4s;
+            "
+            onmouseover="
+              this.style.borderColor = 'rgba(132,204,22,.3)';
+              this.style.background = 'rgba(132,204,22,.03)';
+            "
+            onmouseout="
+              this.style.borderColor = 'rgba(255,255,255,.06)';
+              this.style.background = 'rgba(255,255,255,.03)';
+            "
+          >
+            <div
+              style="
+                padding: 12px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 12px;
+                width: fit-content;
+                margin-bottom: 20px;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3
+              style="
+                color: #fff;
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 12px;
+              "
+            >
+              Treino em Dupla
+            </h3>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              Treine com um amigo(a) ou parceiro(a) e divida o investimento com
+              acompanhamento completo.
+            </p>
+            <a
+              href="https://wa.me/5587974003677?text=Ol%C3%A1%20Lucas!%20Eu%20e%20um%20amigo%20gostar%C3%ADamos%20de%20fazer%20treino%20em%20dupla.%20Como%20funciona%3F"
+              target="_blank"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+                font-weight: 600;
+                padding: 10px 20px;
+                border-radius: 9999px;
+                font-size: 0.85rem;
+                text-decoration: none;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s;
+              "
+              onmouseover="this.style.background = 'rgba(255,255,255,.2)'"
+              onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+              Quero saber mais
+            </a>
+          </div>
+
+          <div
+            class="fade-in service-card"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+              transition: all 0.4s;
+            "
+            onmouseover="
+              this.style.borderColor = 'rgba(132,204,22,.3)';
+              this.style.background = 'rgba(132,204,22,.03)';
+            "
+            onmouseout="
+              this.style.borderColor = 'rgba(255,255,255,.06)';
+              this.style.background = 'rgba(255,255,255,.03)';
+            "
+          >
+            <div
+              style="
+                padding: 12px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 12px;
+                width: fit-content;
+                margin-bottom: 20px;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 20h10" />
+                <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+                <path
+                  d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"
+                />
+                <path
+                  d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"
+                />
+              </svg>
+            </div>
+            <h3
+              style="
+                color: #fff;
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 12px;
+              "
+            >
+              Acompanhamento Nutricional
+            </h3>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              Orientação alimentar integrada ao treino para potencializar seus
+              resultados.
+            </p>
+            <a
+              href="https://wa.me/5587974003677?text=Oi%20Lucas!%20Quero%20saber%20sobre%20o%20acompanhamento%20nutricional%20junto%20com%20o%20treino."
+              target="_blank"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+                font-weight: 600;
+                padding: 10px 20px;
+                border-radius: 9999px;
+                font-size: 0.85rem;
+                text-decoration: none;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s;
+              "
+              onmouseover="this.style.background = 'rgba(255,255,255,.2)'"
+              onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                />
+              </svg>
+              Quero saber mais
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DIFERENCIAIS ========== -->
+    <section
+      style="
+        padding: 96px 24px;
+        background: #0a0a0a;
+        position: relative;
+        overflow: hidden;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 600px;
+          height: 600px;
+          background: rgba(132, 204, 22, 0.04);
+          border-radius: 50%;
+          filter: blur(80px);
+          pointer-events: none;
+        "
+      ></div>
+      <div
+        style="max-width: 1100px; margin: auto; position: relative; z-index: 1"
+      >
+        <div class="fade-in" style="text-align: center; margin-bottom: 64px">
+          <span
+            style="
+              color: #a3e635;
+              font-size: 0.8rem;
+              font-weight: 700;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+            "
+            >Diferenciais</span
+          >
+          <h2
+            style="
+              color: #fff;
+              font-size: clamp(1.8rem, 3vw, 2.5rem);
+              font-weight: 800;
+              margin-top: 12px;
+            "
+          >
+            Por que treinar <span style="color: #a3e635">comigo?</span>
+          </h2>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+          "
+        >
+          <div
+            class="fade-in"
+            style="display: flex; align-items: flex-start; gap: 16px"
+          >
+            <div
+              style="
+                padding: 10px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 10px;
+                flex-shrink: 0;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="color: #fff; font-weight: 700; margin-bottom: 4px">
+                Resultados Comprovados
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.85rem">
+                Método testado com centenas de alunos
+              </p>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="display: flex; align-items: flex-start; gap: 16px"
+          >
+            <div
+              style="
+                padding: 10px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 10px;
+                flex-shrink: 0;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="color: #fff; font-weight: 700; margin-bottom: 4px">
+                Segurança Total
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.85rem">
+                Exercícios com biomecânica correta
+              </p>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="display: flex; align-items: flex-start; gap: 16px"
+          >
+            <div
+              style="
+                padding: 10px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 10px;
+                flex-shrink: 0;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="color: #fff; font-weight: 700; margin-bottom: 4px">
+                Treinos Otimizados
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.85rem">
+                Máximo resultado no menor tempo
+              </p>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="display: flex; align-items: flex-start; gap: 16px"
+          >
+            <div
+              style="
+                padding: 10px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 10px;
+                flex-shrink: 0;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3 style="color: #fff; font-weight: 700; margin-bottom: 4px">
+                100% Personalizado
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.85rem">
+                Programa feito exclusivamente pra você
+              </p>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="display: flex; align-items: flex-start; gap: 16px"
+          >
+            <div
+              style="
+                padding: 10px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 10px;
+                flex-shrink: 0;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="color: #fff; font-weight: 700; margin-bottom: 4px">
+                Motivação Constante
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.85rem">
+                Acompanhamento de perto, sempre
+              </p>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="display: flex; align-items: flex-start; gap: 16px"
+          >
+            <div
+              style="
+                padding: 10px;
+                background: rgba(132, 204, 22, 0.1);
+                border-radius: 10px;
+                flex-shrink: 0;
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#a3e635"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <div>
+              <h3 style="color: #fff; font-weight: 700; margin-bottom: 4px">
+                Saúde Integral
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.4); font-size: 0.85rem">
+                Corpo, mente e qualidade de vida
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DEPOIMENTOS ========== -->
+    <section style="padding: 96px 24px; background: #000">
+      <div style="max-width: 1100px; margin: auto">
+        <div class="fade-in" style="text-align: center; margin-bottom: 64px">
+          <span
+            style="
+              color: #a3e635;
+              font-size: 0.8rem;
+              font-weight: 700;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+            "
+            >Depoimentos</span
+          >
+          <h2
+            style="
+              color: #fff;
+              font-size: clamp(1.8rem, 3vw, 2.5rem);
+              font-weight: 800;
+              margin-top: 12px;
+            "
+          >
+            O que meus alunos <span style="color: #a3e635">dizem</span>
+          </h2>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+          "
+        >
+          <div
+            class="fade-in"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="rgba(132,204,22,.2)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="margin-bottom: 16px"
+            >
+              <path
+                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
+              />
+              <path
+                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
+              />
+            </svg>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              "Em 3 meses mudei completamente meu corpo e minha autoestima. O
+              Lucas é incrível no que faz, muito atencioso e profissional!"
+            </p>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
+              <span style="color: #fff; font-weight: 600; font-size: 0.9rem"
+                >Mariana S.</span
+              >
+              <span style="color: #a3e635; font-size: 0.85rem">★★★★★</span>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="rgba(132,204,22,.2)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="margin-bottom: 16px"
+            >
+              <path
+                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
+              />
+              <path
+                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
+              />
+            </svg>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              "Sempre tive dificuldade de ganhar massa muscular. Com o
+              acompanhamento do Lucas, finalmente consegui resultados que nunca
+              imaginei."
+            </p>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
+              <span style="color: #fff; font-weight: 600; font-size: 0.9rem"
+                >Pedro H.</span
+              >
+              <span style="color: #a3e635; font-size: 0.85rem">★★★★★</span>
+            </div>
+          </div>
+          <div
+            class="fade-in"
+            style="
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              border-radius: 16px;
+              padding: 32px;
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="rgba(132,204,22,.2)"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="margin-bottom: 16px"
+            >
+              <path
+                d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
+              />
+              <path
+                d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
+              />
+            </svg>
+            <p
+              style="
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 24px;
+              "
+            >
+              "O treino online superou minhas expectativas. Os vídeos são
+              claros, e o suporte por mensagem faz toda diferença. Super
+              recomendo!"
+            </p>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              "
+            >
+              <span style="color: #fff; font-weight: 600; font-size: 0.9rem"
+                >Ana Clara R.</span
+              >
+              <span style="color: #a3e635; font-size: 0.85rem">★★★★★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section
+      style="
+        padding: 96px 24px;
+        background: #0a0a0a;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      "
+    >
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 800px;
+          height: 400px;
+          background: rgba(132, 204, 22, 0.08);
+          border-radius: 50%;
+          filter: blur(100px);
+          pointer-events: none;
+        "
+      ></div>
+      <div
+        style="max-width: 700px; margin: auto; position: relative; z-index: 1"
+      >
+        <div class="fade-in">
+          <h2
+            style="
+              color: #fff;
+              font-size: clamp(2rem, 5vw, 3.5rem);
+              font-weight: 900;
+              line-height: 1.1;
+              margin-bottom: 24px;
+            "
+          >
+            Pronto pra dar o<br /><span style="color: #a3e635"
+              >próximo passo?</span
+            >
+          </h2>
+          <p
+            style="
+              color: rgba(255, 255, 255, 0.5);
+              font-size: 1.1rem;
+              margin-bottom: 40px;
+              max-width: 500px;
+              margin-left: auto;
+              margin-right: auto;
+            "
+          >
+            Não deixe pra amanhã. Me chama no WhatsApp e vamos montar o plano
+            ideal pra você.
+          </p>
+          <a
+            href="https://wa.me/5587974003677?text=Ol%C3%A1%20Lucas!%20Estou%20pronto(a)%20pra%20come%C3%A7ar.%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o!"
+            target="_blank"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              background: #84cc16;
+              color: #000;
+              font-weight: 700;
+              padding: 18px 36px;
+              border-radius: 9999px;
+              font-size: 1.1rem;
+              text-decoration: none;
+              transition: all 0.3s;
+              box-shadow: 0 8px 40px rgba(132, 204, 22, 0.3);
+            "
+            onmouseover="
+              this.style.background = '#a3e635';
+              this.style.transform = 'scale(1.05)';
+            "
+            onmouseout="
+              this.style.background = '#84cc16';
+              this.style.transform = 'scale(1)';
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+              />
+            </svg>
+            Agendar avaliação gratuita
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer
+      style="
+        padding: 48px 24px;
+        background: #000;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      "
+    >
+      <div
+        style="
+          max-width: 1100px;
+          margin: auto;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          gap: 24px;
+        "
+      >
+        <div>
+          <div style="color: #fff; font-weight: 700; font-size: 1.1rem">
+            LUCAS <span style="color: #a3e635">NOGUEIRA</span>
+          </div>
+          <div
+            style="
+              color: rgba(255, 255, 255, 0.3);
+              font-size: 0.85rem;
+              margin-top: 4px;
+            "
+          >
+            Personal Trainer
+          </div>
+        </div>
+        <div style="display: flex; gap: 24px; flex-wrap: wrap">
+          <a
+            href="https://wa.me/5587974003677?text=Ol%C3%A1%20Lucas!"
+            target="_blank"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              color: rgba(255, 255, 255, 0.4);
+              text-decoration: none;
+              font-size: 0.9rem;
+              transition: color 0.3s;
+            "
+            onmouseover="this.style.color = '#a3e635'"
+            onmouseout="this.style.color = 'rgba(255,255,255,.4)'"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.12 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 7.92 7.92l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            (87) 97400-3677
+          </a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              color: rgba(255, 255, 255, 0.4);
+              text-decoration: none;
+              font-size: 0.9rem;
+              transition: color 0.3s;
+            "
+            onmouseover="this.style.color = '#a3e635'"
+            onmouseout="this.style.color = 'rgba(255,255,255,.4)'"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+      <div
+        style="
+          max-width: 1100px;
+          margin: 32px auto 0;
+          padding-top: 32px;
+          border-top: 1px solid rgba(255, 255, 255, 0.04);
+          text-align: center;
+        "
+      >
+        <p style="color: rgba(255, 255, 255, 0.2); font-size: 0.8rem">
+          © 2025 Lucas Nogueira Personal Trainer. Todos os direitos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ========== BOTÃO FLUTUANTE WHATSAPP ========== -->
+    <a
+      href="https://wa.me/5587974003677?text=Ol%C3%A1%20Lucas!%20Vi%20seu%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+      target="_blank"
+      class="btn-float"
+      style="
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 9999;
+        background: #84cc16;
+        color: #000;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      "
+      onmouseover="
+        this.style.background = '#a3e635';
+        this.style.transform = 'scale(1.1)';
+      "
+      onmouseout="
+        this.style.background = '#84cc16';
+        this.style.transform = 'scale(1)';
+      "
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+        />
+      </svg>
+    </a>
+
+    <!-- Responsividade da seção Sobre -->
+    <style>
+      @media (max-width: 768px) {
+        #sobre-grid {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+
+    <!-- Script de animação ao rolar -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Dispara hero imediatamente
+        document
+          .querySelectorAll("section:first-of-type .fade-in")
+          .forEach((el) => {
+            setTimeout(() => el.classList.add("visible"), 100);
+          });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+
+        document
+          .querySelectorAll(".fade-in, .fade-left, .fade-right")
+          .forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
